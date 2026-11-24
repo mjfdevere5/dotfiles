@@ -46,7 +46,7 @@ add-zsh-hook preexec newline_before_execution
 
 # Prompt should say " [user] in [folder] on [git branch] ->"
 setopt promptsubst
-PROMPT=' %F{208}%n%f in %F{226}%~%f ${GIT_INFO} -> '
+PROMPT=' %F{208}%n%f in %F{226}%~%f ${GIT_INFO} → '
 
 
 ##################################################
@@ -75,13 +75,17 @@ activate() {
 
 
 ##################################################
+# KEY BINDINGS
+##################################################
+
+
+##################################################
 # OTHER
 ##################################################
 
 eval "$(zoxide init zsh)"
-
+eval "$(atuin init zsh)"
 
 export PATH="$HOME/.local/bin:$PATH"
 
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-

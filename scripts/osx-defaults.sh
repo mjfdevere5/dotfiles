@@ -548,14 +548,14 @@ defaults write com.google.Chrome.canary PMPrintingExpandedStateForPrint2 -bool t
 # Transmission.app                                                            #
 ###############################################################################
 
-# Use `~/_torrents/incomplete` to store incomplete downloads
+# Use `~/torrents/incomplete` to store incomplete downloads
 defaults write org.m0k.transmission UseIncompleteDownloadFolder -bool true
-defaults write org.m0k.transmission IncompleteDownloadFolder -string "${HOME}/Torrents/incomplete"
+defaults write org.m0k.transmission IncompleteDownloadFolder -string "${HOME}/torrents/incomplete"
 
-# Use `~/_torrents/complete` to store completed downloads
+# Use `~/torrents/complete` to store completed downloads
 defaults write org.m0k.transmission DownloadLocationConstant -bool true
 defaults write org.m0k.transmission DownloadChoice -string "Constant"
-defaults write org.m0k.transmission DownloadFolder -string "${HOME}/Torrents/complete"
+defaults write org.m0k.transmission DownloadFolder -string "${HOME}/torrents/complete"
 
 # Don’t prompt for confirmation before downloading
 defaults write org.m0k.transmission DownloadAsk -bool false

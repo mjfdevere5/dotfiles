@@ -6,5 +6,4 @@ My personal, keep-it-simple config files for macOS development environments.
 
 - Git global configuration (`.gitconfig`, `.gitignore`)
 - Shell environment settings (`.zprofile`, `.zshrc`)
-- Slightly dangerous macOS system preferences scripts (`osx-defaults.sh` and `modify_finder_columns.py`)
 - Utility scripts for environment setup

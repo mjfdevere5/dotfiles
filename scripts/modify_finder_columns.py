@@ -36,7 +36,7 @@ def modify_list_view_columns(columns):
             col['width'] = 463
         elif identifier == 'size':
             col['visible'] = True
-            col['width'] = 9
+            col['width'] = 97
         else:
             col['visible'] = False
     return columns

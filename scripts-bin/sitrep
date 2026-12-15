@@ -1,0 +1,59 @@
+#!/bin/zsh
+
+CODE_DIR="${1:-$HOME/coding}"
+
+if ! cd "$CODE_DIR"; then
+  echo "Directory '$CODE_DIR' not found. Exiting."
+  exit 1
+fi
+
+echo "Looping through subdirectories of $CODE_DIR"
+
+for dir in */; do
+  repo_name="${dir%/}"
+
+  # Start output
+  printf "%s ... " "$repo_name"
+
+  if [ ! -d "${dir}/.git" ]; then
+    echo "not a git repo"
+    continue
+  fi
+
+  cd "$dir" || { echo "error entering repo"; continue; }
+
+  # Fetch
+  printf "fetching ... "
+  git fetch --quiet
+
+  # Check status
+  repo_status=""
+  color_reset="\033[0m"
+  color_green="\033[32m"
+  color_yellow="\033[33m"
+  color_red="\033[31m"
+
+  if ! git diff --quiet || ! git diff --cached --quiet; then
+    repo_status="${color_yellow}uncommitted changes${color_reset}"
+  else
+    local_branch=$(git rev-parse @ 2>/dev/null)
+    remote_branch=$(git rev-parse @{u} 2>/dev/null)
+    base_branch=$(git merge-base @ @{u} 2>/dev/null)
+
+    if [[ -z "$local_branch" || -z "$remote_branch" || -z "$base_branch" ]]; then
+      repo_status="${color_yellow}no upstream${color_reset}"
+    elif [[ "$local_branch" == "$remote_branch" ]]; then
+      repo_status="${color_green}up to date${color_reset}"
+    elif [[ "$local_branch" == "$base_branch" ]]; then
+      repo_status="${color_yellow}need to pull${color_reset}"
+    elif [[ "$remote_branch" == "$base_branch" ]]; then
+      repo_status="${color_yellow}need to push${color_reset}"
+    else
+      repo_status="${color_red}diverged${color_reset}"
+    fi
+  fi
+
+  echo "$repo_status"
+
+  cd ..
+done

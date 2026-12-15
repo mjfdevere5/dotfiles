@@ -6,4 +6,7 @@ My personal, keep-it-simple config files for macOS development environments.
 
 - Git global configuration (`.gitconfig`, `.gitignore`)
 - Shell environment settings (`.zprofile`, `.zshrc`)
-- Utility scripts for environment setup
+- Scripts, in three folders:
+  - `scripts-bin/`: command-line scripts, linked into `~/bin` (on PATH) by `scripts-bin/update-bin-symlinks`
+  - `scripts-raycast/`: Raycast script commands (add this folder in Raycast's settings)
+  - `scripts-setup/`: run-once setup scripts (`symlink-dotfiles.sh`, `osx-defaults.sh` and its helper)

@@ -1,0 +1,33 @@
+#!/bin/zsh
+
+# Get the directory where this script lives
+SCRIPT_DIR="${0:A:h}"  # real folder of this script, following symlinks (so running it via ~/bin is safe)
+
+echo "📁 Found scripts directory: $SCRIPT_DIR"
+
+# Ensure ~/bin directory exists
+mkdir -p "$HOME/bin"
+
+# Loop through all files in the directory
+for filename in "$SCRIPT_DIR"/*; do
+  # Skip if not a regular file
+  [[ ! -f "$filename" ]] && continue
+
+  # Skip if not executable
+  [[ ! -x "$filename" ]] && continue
+
+  # Get just the filename without path
+  base_filename="$(basename "$filename")"
+
+  dest="$HOME/bin/$base_filename"
+
+  if [[ -L "$dest" || -e "$dest" ]]; then
+    echo "🧹 Removing existing file or symlink: ~/bin/$base_filename"
+    rm -rf "$dest"
+  fi
+
+  ln -s "$filename" "$dest"
+  echo "🔗 Linked $base_filename"
+done
+
+echo "✅ Done!"

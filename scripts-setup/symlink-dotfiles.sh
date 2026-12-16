@@ -2,7 +2,7 @@
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${(%):-%N}")" && pwd)" # Get the directory where this script lives
 PARENT_DIR="$(dirname "$SCRIPT_DIR")" # Get the parent of that directory
-DOTFILES_DIR="$PARENT_DIR"
+DOTFILES_DIR="$PARENT_DIR/home" # Everything in home/ mirrors ~
 
 # List of approved dotfiles to symlink
 APPROVED_DOTFILES=(
@@ -10,6 +10,7 @@ APPROVED_DOTFILES=(
   ".gitignore"
   ".zprofile"
   ".zshrc"
+  ".atuin/config.toml"
 )
 
 # Check if the dotfiles directory exists
@@ -30,11 +31,22 @@ for filename in "${APPROVED_DOTFILES[@]}"; do
     continue
   fi
 
-  if [[ -L "$dest" || -e "$dest" ]]; then
-    echo "🧹 Removing existing file or symlink: ~/$filename"
-    rm -rf "$dest"
+  if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
+    echo "✔️  Already linked $filename"
+    continue
   fi
 
+  if [[ -d "$dest" && ! -L "$dest" ]]; then
+    echo "⚠️  Skipping $filename — ~/$filename is a folder, not a file"
+    continue
+  fi
+
+  if [[ -L "$dest" || -e "$dest" ]]; then
+    echo "🧹 Removing existing file or symlink: ~/$filename"
+    rm -f "$dest"
+  fi
+
+  mkdir -p "$(dirname "$dest")"  # e.g. ~/.atuin on a new Mac
   ln -s "$src" "$dest"
   echo "🔗 Linked $filename"
 done

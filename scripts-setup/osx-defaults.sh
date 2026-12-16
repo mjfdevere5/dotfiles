@@ -416,6 +416,14 @@ defaults write com.googlecode.iterm2 OpenNoWindowsAtStartup -int 1
 # Use ^ (control) + number to choose split pane
 defaults write com.googlecode.iterm2 SwitchPaneModifier -int 1
 
+# Make the "Max" dynamic profile the default (it's defined in
+# home/Library/Application Support/iTerm2/DynamicProfiles/max.json)
+defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "27B5C34C-539F-45DA-998C-35B5951681BE"
+
+# Rich Tabs layout (tab list showing each tab's folder and job; the
+# per-profile part is "Show Rich Tab Content" in max.json)
+defaults write com.googlecode.iterm2 TabViewType -int 2
+
 
 ###############################################################################
 # Time Machine                                                                #

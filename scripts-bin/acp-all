@@ -1,0 +1,50 @@
+#!/bin/zsh
+
+# Commit and push every repo in ~/coding that has changes, using `git acp`.
+#   acp-all                    default message ("Update <date>")
+#   acp-all "My message"       same message for every repo
+#   acp-all -m "My message"    same, git-commit style
+# Repos that are behind or have diverged from their remote are skipped
+# before anything is committed, and listed at the end.
+
+[[ $1 == -m ]] && shift
+msg="$*"
+CODE_DIR="$HOME/coding"
+
+typeset -a pushed skipped
+
+for dir in "$CODE_DIR"/*/; do
+  repo="${${dir%/}:t}"
+  [[ -d "$dir.git" ]] || continue                                # not a repo
+  [[ -n "$(git -C "$dir" status --porcelain)" ]] || continue    # nothing to commit
+
+  if ! git -C "$dir" rev-parse --abbrev-ref '@{u}' >/dev/null 2>&1; then
+    skipped+=("$repo (no upstream branch)"); continue
+  fi
+  if ! git -C "$dir" fetch --quiet; then
+    skipped+=("$repo (fetch failed)"); continue
+  fi
+
+  behind=$(git -C "$dir" rev-list --count 'HEAD..@{u}')
+  if (( behind > 0 )); then
+    ahead=$(git -C "$dir" rev-list --count '@{u}..HEAD')
+    if (( ahead > 0 )); then
+      skipped+=("$repo (diverged)")
+    else
+      skipped+=("$repo (behind by $behind)")
+    fi
+    continue
+  fi
+
+  echo "== $repo"
+  if git -C "$dir" acp ${msg:+"$msg"}; then
+    pushed+=("$repo")
+  else
+    skipped+=("$repo (acp failed, see above)")
+  fi
+done
+
+echo
+(( ${#pushed} ))  && echo "✅ Pushed: ${(j:, :)pushed}"
+(( ${#skipped} )) && { echo "⚠️  Skipped:"; printf '   - %s\n' "${skipped[@]}"; }
+(( ${#pushed} + ${#skipped} )) || echo "Nothing to commit."

@@ -1,0 +1,15 @@
+{
+  "Profiles": [
+    {
+      "Name": "Max",
+      "Guid": "27B5C34C-539F-45DA-998C-35B5951681BE",
+      "Transparency": 0.15,
+      "Window Type": 2,
+      "Space": -1,
+      "Scrollback Lines": 20000,
+      "Cursor Type": 1,
+      "Minimum Contrast": 0.4,
+      "Show Rich Tab Content": true
+    }
+  ]
+}

@@ -11,6 +11,7 @@ APPROVED_DOTFILES=(
   ".zprofile"
   ".zshrc"
   ".atuin/config.toml"
+  "Library/Application Support/iTerm2/DynamicProfiles/max.json"
 )
 
 # Check if the dotfiles directory exists
